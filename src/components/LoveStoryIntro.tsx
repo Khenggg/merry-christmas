@@ -38,8 +38,12 @@ const SKY_BACKDROPS: Record<FullMood, string> = {
     'radial-gradient(ellipse 95% 70% at 50% 34%, #2c1e54 0%, #14132d 52%, #060612 100%)',
   dec_sunset:
     'radial-gradient(ellipse 100% 72% at 50% 28%, #6d4324 0%, #2f202a 52%, #090812 100%)',
+  dec_sixth:
+    'radial-gradient(ellipse 98% 72% at 50% 30%, #5b2c4b 0%, #25152f 52%, #080612 100%)',
   warm_chat:
     'radial-gradient(ellipse 95% 72% at 50% 38%, #652f3d 0%, #2a162b 54%, #0a0612 100%)',
+  wrapped_gold:
+    'radial-gradient(ellipse 95% 70% at 50% 26%, #4a371c 0%, #171529 54%, #06060f 100%)',
   distance_sky:
     'radial-gradient(ellipse 100% 70% at 50% 26%, #1f2b54 0%, #121734 52%, #05060f 100%)',
   golden:
@@ -932,59 +936,134 @@ function AnimatedVectorStage({
           </g>
         )}
 
-        {/* ===================== SCENE 6: EVERYDAY WARMTH & REAL MESSAGES ===================== */}
+        {/* ===================== SCENE 5B: 19:02 · 06/12 TURNING POINT ("NHƯNG EM MUỐN ANH LÀ CƠ HỘI") ===================== */}
+        {sceneId === 'dec_sixth_choice' && (
+          <g>
+            {/* Warm rose-gold promise halo blooming between Fox & Bunny */}
+            <g transform="translate(210 306)">
+              <circle className="sixth-halo" cx="0" cy="0" r="132" fill="url(#v-warm-bloom)" />
+            </g>
+
+            {/* Golden heart-arc connecting Fox's paw & Bunny's paw across the night */}
+            <path
+              className="draw-stroke"
+              pathLength={1}
+              d="M154 316 C178 274 242 274 266 316"
+              fill="none"
+              stroke="#ffd97d"
+              strokeWidth="2.1"
+              strokeLinecap="round"
+              strokeOpacity="0.82"
+            />
+
+            {/* Floating glowing golden-rose heart pulsing gently right between them */}
+            <g transform="translate(210 288)">
+              <g className="sixth-heart">
+                <circle cx="0" cy="-3" r="22" fill="#ff9eb0" opacity="0.22" />
+                <path
+                  d="M0 8 C-7.5 1.8 -14 -2.8 -14 -8.2 C-14 -12.4 -10.6 -15.2 -6.5 -15.2 C-3.2 -15.2 -1 -13.1 0 -11 C1 -13.1 3.2 -15.2 6.5 -15.2 C10.6 -15.2 14 -12.4 14 -8.2 C14 -2.8 7.5 1.8 0 8 Z"
+                  fill="#ff9eb0"
+                  stroke="#ffe6ad"
+                  strokeWidth="1.2"
+                />
+              </g>
+            </g>
+
+            {/* Starlit twilight ground positioned cleanly above lower-third narration */}
+            <path d="M-360 374 Q210 352 780 374 L780 940 L-360 940 Z" fill="#1e1326" />
+
+            {/* Fox & Bunny leaning warmly toward each other on their 37-minute Dec 6 call */}
+            <LittleFoxRig x={148} y={322} scale={0.82} mood="happy" lookRight holdingPhone />
+            <LittleBunnyRig x={272} y={324} scale={0.82} happyEyes holdingPhone />
+          </g>
+        )}
+
+        {/* ===================== SCENE 6: EVERYDAY WARMTH & REAL INSIDE-JOKE MESSAGES ===================== */}
         {sceneId === 'everyday_warmth' && (
           <g>
-            <circle cx="210" cy="296" r="235" fill="url(#v-warm-bloom)" />
+            <circle cx="210" cy="272" r="220" fill="url(#v-warm-bloom)" />
 
             <g>
-              <path className="draw-stroke" pathLength={1} d="M-120 108 Q80 144 210 120 T540 102" fill="none" stroke="#f5d07a" strokeOpacity="0.45" strokeWidth="1.5" />
+              <path className="draw-stroke" pathLength={1} d="M-120 96 Q80 128 210 106 T540 92" fill="none" stroke="#f5d07a" strokeOpacity="0.45" strokeWidth="1.5" />
               {[34, 92, 152, 210, 270, 328, 386].map((bx, i) => (
-                <g key={i} transform={`translate(${bx} ${120 + (i % 2) * 7})`}>
+                <g key={i} transform={`translate(${bx} ${106 + (i % 2) * 6})`}>
                   <g className="fairy-bulb">
-                    <circle cx="0" cy="5" r="12" fill="#ffd97d" opacity="0.2" />
-                    <circle cx="0" cy="5" r="3.8" fill="#fff3c4" />
+                    <circle cx="0" cy="5" r="11" fill="#ffd97d" opacity="0.2" />
+                    <circle cx="0" cy="5" r="3.5" fill="#fff3c4" />
                   </g>
                 </g>
               ))}
             </g>
 
-            {/* 4 REAL Sweet Messages from Như Ngọc */}
-            <g transform="translate(122 172)">
+            {/* 4 REAL Iconic Messages & Inside Jokes from their Messenger export */}
+            <g transform="translate(154 146)">
               <g className="chat-lantern-1">
-                <rect x="-82" y="-16" width="164" height="32" rx="16" fill="#1f1122" fillOpacity="0.88" stroke="#f5d07a" strokeOpacity="0.44" strokeWidth="1.2" />
-                <text x="0" y="4" textAnchor="middle" fill="#fff3d6" fontSize="11.2">“Anh ăn gì ch?” · 11:46</text>
+                <rect x="-122" y="-15" width="244" height="30" rx="15" fill="#1f1122" fillOpacity="0.88" stroke="#f5d07a" strokeOpacity="0.46" strokeWidth="1.2" />
+                <text x="0" y="4" textAnchor="middle" fill="#fff3d6" fontSize="10.6">“Ghen với con mèo • Đi yêu con mèo đi!” 🐱</text>
               </g>
             </g>
-            <g transform="translate(274 212)">
+            <g transform="translate(260 182)">
               <g className="chat-lantern-2">
-                <rect x="-112" y="-16" width="224" height="32" rx="16" fill="#221324" fillOpacity="0.88" stroke="#f5b895" strokeOpacity="0.46" strokeWidth="1.2" />
-                <text x="0" y="4" textAnchor="middle" fill="#fff3d6" fontSize="10.8">“Nghỉ trưa thì e chờ anh về” · 12:15</text>
+                <rect x="-126" y="-15" width="252" height="30" rx="15" fill="#221324" fillOpacity="0.88" stroke="#f5b895" strokeOpacity="0.48" strokeWidth="1.2" />
+                <text x="0" y="4" textAnchor="middle" fill="#fff3d6" fontSize="10.6">“/im lặng bà xã dễ thưn quá” · 01:24 🌙</text>
               </g>
             </g>
-            <g transform="translate(174 254)">
+            <g transform="translate(168 218)">
               <g className="chat-lantern-3">
-                <rect x="-134" y="-17" width="268" height="34" rx="17" fill="#2a1426" fillOpacity="0.92" stroke="#ffd97d" strokeOpacity="0.54" strokeWidth="1.3" />
-                <text x="0" y="4" textAnchor="middle" fill="#fff6df" fontSize="11.2" fontWeight="500">“Em đợi anh xong r tụi mình cùng ngủ” · 0:55</text>
+                <rect x="-128" y="-16" width="256" height="32" rx="16" fill="#2a1426" fillOpacity="0.92" stroke="#ffd97d" strokeOpacity="0.54" strokeWidth="1.3" />
+                <text x="0" y="4" textAnchor="middle" fill="#fff6df" fontSize="10.6" fontWeight="500">“Chắc e đập cty anh luôn quá” · 11:37 😆</text>
               </g>
             </g>
-            <g transform="translate(282 296)">
+            <g transform="translate(274 254)">
               <g className="chat-lantern-4">
-                <rect x="-96" y="-16" width="192" height="32" rx="16" fill="#311728" fillOpacity="0.92" stroke="#ffad9e" strokeOpacity="0.56" strokeWidth="1.3" />
-                <text x="0" y="4" textAnchor="middle" fill="#fff5de" fontSize="11.2">“Chỉ muốn nói yêu anh 🥺” · 1:05</text>
+                <rect x="-104" y="-15" width="208" height="30" rx="15" fill="#311728" fillOpacity="0.92" stroke="#ffad9e" strokeOpacity="0.58" strokeWidth="1.3" />
+                <text x="0" y="4" textAnchor="middle" fill="#fff5de" fontSize="10.8">“Em iuuuuuu anh hihi 🥺” · 07/12</text>
               </g>
             </g>
 
             {/* Open study notebook & glowing call ribbon between them */}
-            <path className="draw-stroke" pathLength={1} d="M148 380 Q210 340 272 380" fill="none" stroke="#ffd97d" strokeWidth="1.7" strokeOpacity="0.72" />
-            <path d="M-360 426 Q-40 398 210 412 T780 426 L780 940 L-360 940 Z" fill="#261321" />
-            <g transform="translate(210 400)">
-              <path d="M-24 6 L0 -2 L24 6 L0 14 Z" fill="#f2e6d5" opacity="0.82" />
-              <line x1="0" y1="-2" x2="0" y2="14" stroke="#9e8772" strokeWidth="1.2" />
+            <path className="draw-stroke" pathLength={1} d="M150 338 Q210 302 270 338" fill="none" stroke="#ffd97d" strokeWidth="1.7" strokeOpacity="0.72" />
+            <path d="M-360 382 Q-40 356 210 368 T780 382 L780 940 L-360 940 Z" fill="#261321" />
+            <g transform="translate(210 358)">
+              <path d="M-22 5 L0 -2 L22 5 L0 12 Z" fill="#f2e6d5" opacity="0.82" />
+              <line x1="0" y1="-2" x2="0" y2="12" stroke="#9e8772" strokeWidth="1.2" />
             </g>
 
-            <LittleFoxRig x={122} y={368} scale={0.96} mood="happy" holdingPhone />
-            <LittleBunnyRig x={298} y={372} scale={0.96} happyEyes holdingPhone />
+            <LittleFoxRig x={128} y={326} scale={0.82} mood="happy" holdingPhone />
+            <LittleBunnyRig x={292} y={329} scale={0.82} happyEyes holdingPhone />
+          </g>
+        )}
+
+        {/* ===================== SCENE 6B: LOVE WRAPPED — REAL NUMBERS (29/11 – 09/12) ===================== */}
+        {sceneId === 'our_numbers' && (
+          <g>
+            {/* Subtle golden celestial rings behind the Love Wrapped stat cards */}
+            <g transform="translate(210 250)">
+              <circle cx="0" cy="0" r="190" fill="url(#v-gold-halo)" opacity="0.42" />
+              <circle
+                className="wrapped-ring-1"
+                cx="0"
+                cy="0"
+                r="142"
+                fill="none"
+                stroke="#f5d07a"
+                strokeOpacity="0.18"
+                strokeWidth="1.1"
+                strokeDasharray="4 8"
+              />
+              <circle
+                className="wrapped-ring-2"
+                cx="0"
+                cy="0"
+                r="102"
+                fill="none"
+                stroke="#ffe9b3"
+                strokeOpacity="0.14"
+                strokeWidth="1"
+              />
+            </g>
+            <SilhouettePines color="#141222" opacity={0.45} />
+            <path d="M-360 462 Q210 434 780 462 L780 940 L-360 940 Z" fill="url(#v-ground-gold)" />
           </g>
         )}
 
@@ -1169,14 +1248,14 @@ export function LoveStoryIntro({
       }
       gsap.fromTo(
         cards,
-        { opacity: 0, y: 16, scale: 0.96 },
+        { opacity: 0, y: 14, scale: 0.96 },
         {
           opacity: 1,
           y: 0,
           scale: 1,
-          duration: 0.72,
-          stagger: 0.55,
-          delay: 0.35,
+          duration: 0.56,
+          stagger: 0.14,
+          delay: 0.18,
           ease: 'power2.out',
         },
       )
@@ -1475,6 +1554,40 @@ export function LoveStoryIntro({
         }
       }
 
+      // Scene 5B: Dec 6 turning point heart bloom & gentle wag
+      if (activeSceneId === 'dec_sixth_choice' && !reducedMotion) {
+        const sixthHeart = svg.querySelector('.sixth-heart')
+        const sixthHalo = svg.querySelector('.sixth-halo')
+        if (sixthHeart) {
+          gsap.fromTo(
+            sixthHeart,
+            { scale: 0.4, opacity: 0, transformOrigin: '50% 50%' },
+            { scale: 1, opacity: 1, duration: 0.85, delay: 0.45, ease: 'back.out(1.6)' },
+          )
+          gsap.to(sixthHeart, {
+            scale: 1.12,
+            y: -4,
+            duration: 1.6,
+            delay: 1.3,
+            repeat: -1,
+            yoyo: true,
+            ease: 'sine.inOut',
+          })
+        }
+        if (sixthHalo) {
+          gsap.to(sixthHalo, { scale: 1.08, opacity: 0.85, transformOrigin: '50% 50%', duration: 2.5, repeat: -1, yoyo: true, ease: 'sine.inOut' })
+        }
+        if (foxTail) gsap.to(foxTail, { rotation: 11, transformOrigin: '85% 85%', duration: 1.4, repeat: -1, yoyo: true, ease: 'sine.inOut' })
+      }
+
+      // Scene 6B: Love Wrapped rotating celestial gold rings
+      if (activeSceneId === 'our_numbers' && !reducedMotion) {
+        const ring1 = svg.querySelector('.wrapped-ring-1')
+        const ring2 = svg.querySelector('.wrapped-ring-2')
+        if (ring1) gsap.to(ring1, { rotation: 360, transformOrigin: '50% 50%', duration: 36, repeat: -1, ease: 'none' })
+        if (ring2) gsap.to(ring2, { scale: 1.06, opacity: 0.25, transformOrigin: '50% 50%', duration: 2.8, repeat: -1, yoyo: true, ease: 'sine.inOut' })
+      }
+
       // Scene 6: Everyday warmth & real messages
       if (activeSceneId === 'everyday_warmth' && !reducedMotion) {
         gsap.fromTo(
@@ -1702,6 +1815,72 @@ export function LoveStoryIntro({
               <span className="rounded-full border border-[#ffd97d]/50 bg-[#2d1c1d]/88 px-3 py-1 text-[11px] font-medium text-[#fff0c2] backdrop-blur-md">
                 “Còn năm nữa em dô giờ á • Đủ sức quậy với em á”
               </span>
+            </div>
+          </div>
+        )}
+
+        {activeSceneId === 'dec_sixth_choice' && (
+          <div className="mx-auto flex max-w-[344px] flex-col gap-1.5">
+            <div className="hud-pop self-center rounded-full border border-[#ffadbd]/45 bg-[#241224]/82 px-3 py-0.5 text-[10.5px] font-medium tracking-[0.14em] text-[#ffd4de] backdrop-blur-md">
+              19:02 · 06/12 • NHƯ NGỌC
+            </div>
+            <div className="hud-pop rounded-2xl border border-[#f5d07a]/42 bg-[#1a1021]/86 px-3.5 py-2 text-center text-[12px] leading-relaxed text-[#fff5df] shadow-[0_12px_30px_rgba(0,0,0,0.5)] backdrop-blur-md">
+              “Em và anh cả hai đều có nhiều cơ hội —{' '}
+              <span className="font-semibold text-[#ffe399]">Nhưng em muốn anh là cơ hội.</span>”
+            </div>
+            <div className="hud-pop flex flex-wrap justify-center gap-1.5">
+              <span className="rounded-full border border-[#ffd97d]/40 bg-[#2a1726]/86 px-2.5 py-0.5 text-[10.5px] text-[#ffe9b3] backdrop-blur-md">
+                19:41 • “Ok bà chã”
+              </span>
+              <span className="rounded-full border border-[#ffadbd]/45 bg-[#2d1727]/88 px-2.5 py-0.5 text-[10.5px] font-medium text-[#ffdfe6] backdrop-blur-md">
+                07/12 • “ông xã bot😛”
+              </span>
+            </div>
+          </div>
+        )}
+
+        {activeSceneId === 'our_numbers' && (
+          <div className="mx-auto flex max-w-[344px] flex-col gap-2">
+            <div className="hud-pop self-center rounded-full border border-[#ffd97d]/45 bg-[#1b1520]/84 px-3 py-0.5 text-[10.5px] font-medium tracking-[0.14em] text-[#ffe399] backdrop-blur-md">
+              29/11 – 09/12 • CON SỐ THẬT CỦA HAI ĐỨA
+            </div>
+            <div className="grid grid-cols-2 gap-2">
+              <div className="hud-pop rounded-2xl border border-[#f5d07a]/32 bg-[#131120]/84 px-3 py-2 text-center backdrop-blur-md">
+                <div className="font-story-serif gold-title-glow text-[1.28rem] leading-none font-bold">
+                  1.830
+                </div>
+                <div className="mt-1 text-[10.5px] leading-tight text-[#f5e7c6]/82">
+                  tin nhắn (Ngọc 1.141 • Linh 689)
+                </div>
+              </div>
+              <div className="hud-pop rounded-2xl border border-[#f5d07a]/32 bg-[#131120]/84 px-3 py-2 text-center backdrop-blur-md">
+                <div className="font-story-serif gold-title-glow text-[1.28rem] leading-none font-bold">
+                  43g 48p
+                </div>
+                <div className="mt-1 text-[10.5px] leading-tight text-[#f5e7c6]/82">
+                  40 cuộc gọi nghe giọng nhau
+                </div>
+              </div>
+              <div className="hud-pop rounded-2xl border border-[#f5d07a]/32 bg-[#131120]/84 px-3 py-2 text-center backdrop-blur-md">
+                <div className="font-story-serif gold-title-glow text-[1.28rem] leading-none font-bold">
+                  6g 49p
+                </div>
+                <div className="mt-1 text-[10.5px] leading-tight text-[#f5e7c6]/82">
+                  kỷ lục call xuyên đêm (409 phút)
+                </div>
+              </div>
+              <div className="hud-pop rounded-2xl border border-[#f5d07a]/32 bg-[#131120]/84 px-3 py-2 text-center backdrop-blur-md">
+                <div className="font-story-serif gold-title-glow text-[1.28rem] leading-none font-bold">
+                  192
+                </div>
+                <div className="mt-1 text-[10.5px] leading-tight text-[#f5e7c6]/82">
+                  tin nhắn thức khuya sau 0h
+                </div>
+              </div>
+            </div>
+            <div className="hud-pop self-center rounded-full border border-[#f5d07a]/36 bg-[#171324]/86 px-3 py-1 text-center text-[10.5px] text-[#ffe9b3] backdrop-blur-md">
+              anh kanggg bánh bao <span className="text-[#f5d07a]">→</span> ăm chã kheng{' '}
+              <span className="text-[#f5d07a]">→</span> ông xã bot😛
             </div>
           </div>
         )}

@@ -451,10 +451,12 @@ export class SoundEngine {
       [311.13, 392.0, 466.16, 587.33], // 3 Saigon keycard + TikTok (Ebmaj7)
       [261.63, 311.13, 392.0, 587.33], // 4 Toro SSS + mic on (Cm9)
       [349.23, 440.0, 523.25, 698.46], // 5 15:51 Dec 3rd sunset (Fmaj7)
-      [311.13, 392.0, 466.16, 698.46], // 6 Everyday warmth & calls (Ebmaj9)
-      [293.66, 349.23, 466.16, 587.33], // 7 Saigon - Khánh Hòa sky (Bbmaj7/D)
-      [233.08, 349.23, 466.16, 587.33, 698.46], // 8 Christmas wish & promise (Bbmaj9)
-      [311.13, 392.0, 587.33, 698.46], // 9 Epilogue letter
+      [311.13, 392.0, 466.16, 587.33, 698.46], // 6 19:02 Dec 6th turning point (Ebmaj9)
+      [311.13, 392.0, 466.16, 698.46], // 7 Everyday warmth & inside jokes (Ebmaj9)
+      [233.08, 349.23, 466.16, 587.33], // 8 Real Love Wrapped numbers (Bbmaj7)
+      [293.66, 349.23, 466.16, 587.33], // 9 Saigon - Khánh Hòa sky (Bbmaj7/D)
+      [233.08, 349.23, 466.16, 587.33, 698.46], // 10 Christmas wish & promise (Bbmaj9)
+      [311.13, 392.0, 587.33, 698.46], // 11 Epilogue letter
     ]
     const chord = chords[Math.max(0, Math.min(chapterIndex, chords.length - 1))]
     chord.forEach((freq, i) => {

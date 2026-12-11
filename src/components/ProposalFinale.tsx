@@ -19,9 +19,9 @@ const DODGE_TEASES = [
   'Ơ kìa, nút Không chạy mất tiêu rồi kìa 😜',
   'Bấm cỡ nào cũng không dính đâu bà chã ơiii 🤭',
   'Đừng đuổi nữa mà, bấm Có đi công chúa 🥺',
-  'Nó chạy tuốt ra Khánh Hòa luôn giờ á 😂',
+  'Nó chạy nhanh hơn cả 7749 chiếc máy bay luôn á 😂',
   'Nút Không hư rồi, chỉ còn nút Có thôi nha 💛',
-  'Cáo nhỏ quỳ mỏi gối lắm rồi đó bà chã ơi 🦊💍',
+  'Ông xã bot quỳ mỏi gối lắm rồi đó bà chã ơi 🦊💍',
 ] as const
 
 const SKY_STARS = [
@@ -1350,7 +1350,7 @@ export function ProposalFinale({
               <br className="sm:hidden" /> bạn gái anh nhé?”
             </h1>
             <p className="mt-1.5 text-[12.5px] leading-relaxed text-[#f8ecd2]/88 sm:text-[13px]">
-              Chiếc nhẫn nhỏ này với cả trái tim chú Cáo, anh chỉ muốn dành cho mỗi bà chã Như Ngọc thôi ✨
+              Từ “anh kanggg bánh bao” tới “ông xã bot😛”, từ 43 tiếng nghe giọng nhau tới chiếc nhẫn nhỏ này — tất cả anh chỉ muốn dành cho mỗi bà chã Như Ngọc thôi ✨
             </p>
 
             {/* Cute dynamic teasing whisper whenever she tries clicking "Không" */}
@@ -1406,7 +1406,7 @@ export function ProposalFinale({
               Cảm ơn bà chã đã đồng ý! 💛
             </h1>
             <p className="mt-1.5 text-[12.5px] leading-relaxed text-[#faeede]/90 sm:text-[13px]">
-              Từ Noel này về sau, ông chã sẽ luôn ở bên thương em, nhắc em vui vẻ mỗi ngày và nắm tay công chúa thật chặt ✨
+              Từ Noel này về sau, “ông xã bot” sẽ không còn là cục đá nữa — hứa luôn ở bên thương em, kèm em giải đề và nắm tay công chúa thật chặt ✨
             </p>
 
             <div className="mt-2 inline-block rounded-full border border-[#ffd97d]/35 bg-[#f5d07a]/12 px-3 py-0.5 text-[11px] text-[#ffe9b5]">

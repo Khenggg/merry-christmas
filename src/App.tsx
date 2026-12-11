@@ -134,6 +134,7 @@ function GestureStateIcon({ state }: { state: SceneState }) {
 
 export function App() {
   const mountRef = useRef<HTMLDivElement | null>(null)
+  const focusScrollRef = useRef<HTMLDivElement | null>(null)
   const sceneRef = useRef<ChristmasScene | null>(null)
   const trackerRef = useRef<HandTracker | null>(null)
   const previewCanvasRef = useRef<HTMLCanvasElement | null>(null)
@@ -726,6 +727,7 @@ export function App() {
       const currentIdx = SAMPLE_CARDS.findIndex((c) => c.id === focusedCard.id)
       const nextIdx = (currentIdx + delta + SAMPLE_CARDS.length) % SAMPLE_CARDS.length
       sceneRef.current?.setState('FOCUS', SAMPLE_CARDS[nextIdx].id)
+      focusScrollRef.current?.scrollTo({ top: 0, behavior: 'smooth' })
     },
     [focusedCard],
   )
@@ -966,10 +968,11 @@ export function App() {
           {/* Unified Luxury Collector Card Overlay in FOCUS mode (Scratch -> Caption + Inline Per-Card Reply Form + Stepper) */}
           {sceneState === 'FOCUS' && focusedCard && (
             <div
+              ref={focusScrollRef}
               onClick={() => sceneRef.current?.releaseFocus()}
-              className="fixed inset-0 z-25 overflow-y-auto px-5 py-16 touch-pan-y"
+              className="fixed inset-0 z-25 overflow-y-auto px-4 pt-14 pb-8 touch-pan-y sm:px-5 sm:py-16"
             >
-              <div className="mx-auto flex min-h-full w-full flex-col items-center justify-center gap-3">
+              <div className="mx-auto flex min-h-full w-full flex-col items-center justify-start gap-2.5 sm:justify-center sm:gap-3">
                 <div
                   onClick={(e) => e.stopPropagation()}
                   onPointerDown={handleCardPointerDown}
@@ -983,14 +986,14 @@ export function App() {
                       ? 'none'
                       : 'transform 360ms cubic-bezier(0.22, 1, 0.36, 1), opacity 280ms ease',
                   }}
-                  className={`animate-card-reveal w-[min(86vw,346px)] rounded-[22px] border border-[#f5d07a]/75 bg-[#12101a]/92 p-3 shadow-[0_0_45px_rgba(245,208,122,0.22),0_24px_64px_rgba(0,0,0,0.82)] backdrop-blur-xl ${
+                  className={`animate-card-reveal w-[min(88vw,346px)] rounded-[22px] border border-[#f5d07a]/75 bg-[#12101a]/92 p-3 shadow-[0_0_45px_rgba(245,208,122,0.22),0_24px_64px_rgba(0,0,0,0.82)] backdrop-blur-xl ${
                     isFocusedRevealed ? 'touch-pan-y' : 'touch-none'
                   }`}
                 >
-                  {/* Interactive gold-foil scratch-off photo frame (smoothly compacts slightly once revealed so photo + text + reply form all fit neatly on 390x844) */}
+                  {/* Interactive gold-foil scratch-off photo frame (smoothly compacts once revealed so photo + text + reply form all show cleanly even on 360x615!) */}
                   <div
                     className={`mx-auto transition-all duration-400 ${
-                      isFocusedRevealed ? 'w-[min(100%,242px)] sm:w-[264px]' : 'w-full'
+                      isFocusedRevealed ? 'w-[min(100%,214px)] sm:w-[258px]' : 'w-full'
                     }`}
                   >
                     <ScratchCard
