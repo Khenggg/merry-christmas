@@ -16,12 +16,12 @@ interface ProposalFinaleProps {
 }
 
 const DODGE_TEASES = [
-  'Ơ kìa, nút Không chạy mất tiêu rồi kìa 😜',
-  'Bấm cỡ nào cũng không dính đâu bà chã ơiii 🤭',
-  'Đừng đuổi nữa mà, bấm Có đi công chúa 🥺',
-  'Nó chạy nhanh hơn cả 7749 chiếc máy bay luôn á 😂',
-  'Nút Không hư rồi, chỉ còn nút Có thôi nha 💛',
-  'Ông xã bot quỳ mỏi gối lắm rồi đó bà chã ơi 🦊💍',
+  'Ủa khoan, nút Không chạy mất tiêu rùi kìa =)))',
+  'Bấm cỡ nào cũng hok dính đâu bà chã ơiii :3',
+  'Đừng đuổi nữa mò, bấm Có ik công chúa nhỏ 🥺',
+  'Nó chạy nhanh hơn cả 7749 chiếc máy bay luôn ó 😂',
+  'Tàn ác với ngừi già như tui quó, bấm Có đi nè 💛',
+  'Ông xã bot quỳ mỏi gối rùi đó bà chã ui 🦊💍',
 ] as const
 
 const SKY_STARS = [
@@ -1343,14 +1343,14 @@ export function ProposalFinale({
         {phase === 'proposing' ? (
           <div className="animate-card-reveal rounded-[24px] border border-[#f5d07a]/45 bg-[#0c0b16]/88 p-4 text-center shadow-[0_0_50px_rgba(245,208,122,0.18),0_20px_60px_rgba(0,0,0,0.82)] backdrop-blur-xl sm:p-5">
             <p className="font-story-serif text-[11px] font-semibold tracking-[0.22em] text-[#f5d07a]/90 uppercase">
-              ĐIỀU ANH MUỐN NÓI • 25/12
+              Ơ KHOAN CÒN 1 CHUYỆN • 25/12
             </p>
             <h1 className="font-story-serif gold-title-glow mt-1 text-[1.42rem] leading-[1.22] font-semibold sm:text-[1.78rem]">
               “Em đồng ý làm
               <br className="sm:hidden" /> bạn gái anh nhé?”
             </h1>
             <p className="mt-1.5 text-[12.5px] leading-relaxed text-[#f8ecd2]/88 sm:text-[13px]">
-              Từ “anh kanggg bánh bao” tới “ông xã bot😛”, từ 43 tiếng nghe giọng nhau tới chiếc nhẫn nhỏ này — tất cả anh chỉ muốn dành cho mỗi bà chã Như Ngọc thôi ✨
+              Từ “anh kanggg bánh bao” tới “ông xã bot😛”, từ 43 tiếng nghe giọng nhau tới chiếc nhẫn nhỏ này — ngoài em ra không còn ai nữa mò ✨
             </p>
 
             {/* Cute dynamic teasing whisper whenever she tries clicking "Không" */}
@@ -1400,19 +1400,19 @@ export function ProposalFinale({
         ) : (
           <div className="animate-card-reveal rounded-[24px] border border-[#ffbbbd]/45 bg-[#120d1a]/88 p-4 text-center shadow-[0_0_55px_rgba(255,168,176,0.22),0_20px_60px_rgba(0,0,0,0.84)] backdrop-blur-xl sm:p-5">
             <p className="font-story-serif text-[11px] font-semibold tracking-[0.22em] text-[#ffd97d]/92 uppercase">
-              25/12 • CHÍNH THỨC LÀ CỦA NHAU 💍
+              25/12 • CHỐT ĐƠN NHA BÀ CHÃ 💍
             </p>
             <h1 className="font-story-serif gold-title-glow mt-1 text-[1.42rem] leading-[1.22] font-semibold sm:text-[1.78rem]">
-              Cảm ơn bà chã đã đồng ý! 💛
+              Thưn thưn cục cưng nhiều lắm ó! 💛
             </h1>
             <p className="mt-1.5 text-[12.5px] leading-relaxed text-[#faeede]/90 sm:text-[13px]">
-              Từ Noel này về sau, “ông xã bot” sẽ không còn là cục đá nữa — hứa luôn ở bên thương em, kèm em giải đề và nắm tay công chúa thật chặt ✨
+              Từ Noel này “ông xã bot” hết làm cục đá rùi nhoa — hứa luôn nghe em kể chuyện, tối kèm giải đề và ở với bà chã tới khi nào em chán thì thui ;&gt;
             </p>
 
             <div className="mt-2 inline-block rounded-full border border-[#ffd97d]/35 bg-[#f5d07a]/12 px-3 py-0.5 text-[11px] text-[#ffe9b5]">
               {dodgeCount > 0
-                ? `😜 Bắt quả tang bà chã cố bấm nút Không ${dodgeCount} lần nha!`
-                : '🥰 Bấm Có liền không do dự luôn, thương xỉu!'}
+                ? `😜 Bắt quả tang bà chã cố bấm nút Không ${dodgeCount} lần nha =)))`
+                : '🥰 Bấm Có liền không do dự luôn, giỏi quá ik chụt chụt ;>'}
             </div>
 
             {/* Optional quick 1-line love message right after accepting */}
@@ -1429,7 +1429,7 @@ export function ProposalFinale({
                       void handleSendCelebrationNote()
                     }
                   }}
-                  placeholder="Nhắn 1 câu cho bạn trai mới đi nè..."
+                  placeholder="Nhắn 1 câu cho bạn trai mới nò..."
                   className="flex-1 rounded-full border border-[#f5d07a]/28 bg-[#181426]/90 px-3.5 py-2 text-xs text-[#fff5dc] placeholder-[#f5e7c6]/45 outline-none focus:border-[#f5d07a]/75 select-text"
                 />
                 <button
@@ -1443,7 +1443,7 @@ export function ProposalFinale({
               </div>
             ) : (
               <p className="mt-2 text-xs font-medium text-[#b8f7d9]">
-                💌 Anh nhận được lời nhắn rồi nha ✓
+                💌 Anh nhận được rùi nha bà chã ✓
               </p>
             )}
 

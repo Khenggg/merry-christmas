@@ -2020,13 +2020,13 @@ export function LoveStoryIntro({
             <div className="pt-1">
               <div className="story-beat text-center">
                 <p className="font-story-serif text-[11px] font-semibold tracking-[0.22em] text-[#f5d07a]/90 uppercase">
-                  GỬI RIÊNG CHO ÔNG CHÃ
+                  NHẮN RIÊNG CHO ÔNG CHÃ
                 </p>
                 <h2 className="font-story-serif mt-1 text-[1.18rem] leading-snug font-semibold text-[#fff5dc] drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)] sm:text-[1.4rem]">
-                  Bà chã đọc xong thấy sao nè? 💌
+                  Đọc xong bà chã thấy sao hẻ? 💌
                 </h2>
                 <p className="mt-0.5 text-[11.5px] text-[#f5e7c6]/70">
-                  Viết gì cũng được nha, chỉ mình anh đọc thôi
+                  Cục cưng cứ ghi thoải mái nha, chỉ có mình anh đọc thui :3
                 </p>
               </div>
 
@@ -2062,7 +2062,7 @@ export function LoveStoryIntro({
                   onChange={(e) => setNote(e.target.value)}
                   rows={2}
                   maxLength={320}
-                  placeholder="Nhắn cho ông chã đôi dòng (hoặc một điều ước Noel của em)..."
+                  placeholder="Nhắn cho ông xã bot đôi dòng đi nè (hoặc ước gì Noel này cứ ghi nha)..."
                   className="w-full resize-none rounded-2xl border border-[#f5d07a]/30 bg-[#090914]/65 px-3.5 py-2.5 text-[13px] text-[#fff5dc] placeholder-[#f5e7c6]/42 backdrop-blur-md outline-none transition focus:border-[#f5d07a]/80 focus:shadow-[0_0_24px_rgba(245,208,122,0.18)] select-text sm:px-4 sm:py-3 sm:text-sm"
                 />
               </div>
@@ -2083,7 +2083,7 @@ export function LoveStoryIntro({
                   disabled={revealing}
                   className="flex-1 cursor-pointer rounded-full border border-[#ffeab0]/90 bg-gradient-to-r from-[#d49d3e] via-[#f5d07a] to-[#d9a446] px-5 py-3 text-center text-[13.5px] font-semibold tracking-wide text-[#171005] shadow-[0_0_36px_rgba(245,208,122,0.48)] transition duration-200 hover:brightness-105 active:scale-[0.98] disabled:opacity-75 sm:py-3.5 sm:text-[14px]"
                 >
-                  Mở quà Giáng sinh 🎄
+                  Mở quà Noel nò 🎄
                 </button>
               </div>
             </div>

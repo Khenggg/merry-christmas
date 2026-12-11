@@ -676,7 +676,7 @@ export function App() {
       soundRef.current?.playCardReveal()
       if (revealedSetRef.current.size === SAMPLE_CARDS.length) {
         soundRef.current?.playAllCardsUnlocked()
-        showToast('💍 Mở hết 8/8 tấm rồi! Còn một bất ngờ cuối cùng cho em nè ✨')
+        showToast('💍 Giỏi quá ik, mở hết 8/8 rùi! Còn 1 chuyện bí mật bên dưới nò ✨')
       }
     },
     [showToast],
@@ -736,7 +736,7 @@ export function App() {
     (record: CardReplyRecord) => {
       soundRef.current?.playCardReveal()
       setCardReplies((prev) => ({ ...prev, [record.cardId]: record }))
-      showToast(`💌 Đã gửi lời nhắn tấm ${record.cardNumber} cho anh!`)
+      showToast(`💌 Anh nhận được lời nhắn tấm ${record.cardNumber} rùi nha!`)
     },
     [showToast],
   )
@@ -1011,7 +1011,7 @@ export function App() {
                   {/* Show teasing prompt while covered; once scratched reveal caption + inline per-card reply form */}
                   {!isFocusedRevealed ? (
                     <p className="px-2 pt-3.5 pb-1.5 text-center text-[13.5px] leading-relaxed font-normal text-[#f5d07a]/85 sm:text-[14px]">
-                      Dùng ngón tay cào nhẹ lớp nhũ vàng nhé ✨
+                      Lấy ngón tay cào nhẹ lớp nhũ vàng ik bé iu ✨
                     </p>
                   ) : (
                     <>
@@ -1071,8 +1071,8 @@ export function App() {
                     className="animate-card-reveal cursor-pointer rounded-full border border-[#fff2c2] bg-gradient-to-r from-[#d49d3e] via-[#fae092] to-[#d9a446] px-5 py-2.5 text-xs font-semibold tracking-wide text-[#171005] shadow-[0_0_32px_rgba(255,224,138,0.62)] transition hover:brightness-110 active:scale-95"
                   >
                     {proposalAccepted
-                      ? '💍 Xem lại khoảnh khắc tỏ tình ✨'
-                      : '💍 Mở bất ngờ cuối cùng dành cho em ✨'}
+                      ? '💍 Coi lại lúc anh tỏ tình nò ✨'
+                      : '💍 Ơ khoan còn 1 bất ngờ cuối nè ✨'}
                   </button>
                 )}
               </div>
@@ -1094,8 +1094,8 @@ export function App() {
                 className="animate-card-reveal cursor-pointer rounded-full border border-[#fff2c2] bg-gradient-to-r from-[#d49d3e] via-[#fae092] to-[#d9a446] px-5 py-2.5 text-xs font-semibold tracking-wide text-[#171005] shadow-[0_0_34px_rgba(255,224,138,0.65)] transition hover:brightness-110 active:scale-95"
               >
                 {proposalAccepted
-                  ? '💍 Xem lại khoảnh khắc tỏ tình ✨'
-                  : '💍 Mở bất ngờ cuối cùng dành cho em ✨'}
+                  ? '💍 Coi lại lúc anh tỏ tình nò ✨'
+                  : '💍 Ơ khoan còn 1 bất ngờ cuối nè ✨'}
               </button>
             </div>
           )}

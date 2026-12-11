@@ -54,48 +54,48 @@ export const SAMPLE_CARDS: PhotoCardData[] = [
     id: 'card-1',
     imageUrl: CARD_BANH_BAO,
     caption:
-      '29/11 mới qua Messenger, bà chã đã đặt ngay biệt danh “anh kanggg bánh bao”. Hồi đó nhìn mặt anh giống bánh bao lắm hả em? 🥟',
+      '29/11 mới qua Mess mà bà chã đã đặt ngay biệt danh “anh kanggg bánh bao” rùi =))) Mặt anh giống bánh bao thiệt hẻ cục cưng? 🥟',
   },
   {
     id: 'card-2',
     imageUrl: CARD_DEC_THIRD,
     caption:
-      '15:51 ngày 3/12 — đọc câu “cho anh biết còn người để quan tâm anh ngenn” mà chú Cáo đọc đi đọc lại hoài không chán luôn ✨',
+      'Chiều 3/12 đọc câu “cho anh biết còn người để quan tâm anh ngenn” xong anh đọc đi đọc lại hoài luôn ó. Dễ thưn xỉu ✨',
   },
   {
     id: 'card-3',
     imageUrl: CARD_SLEEP_CALL,
     caption:
-      'Kỷ lục 409 phút (6 tiếng 49 phút) call xuyên đêm sáng 6/12. Trước đây 1h sáng toàn trằn trọc, giờ nghe giọng em là ngủ ngon liền 🌙',
+      'Kỷ lục 409 phút (6 tiếng 49 phút) call ngủ chung sáng 6/12 nè. Giờ hết trằn trọc tới 1h sáng rùi, nghe giọng bà chã là ngủ ngon liền 🌙',
   },
   {
     id: 'card-4',
     imageUrl: CARD_DEC_SIXTH,
     caption:
-      'Tối 6/12 anh kể hết nỗi sợ mà cứ lo em nản — ai ngờ em bảo “Nhưng em muốn anh là cơ hội”. Câu đó anh nhớ cả đời nha bà chã 💛',
+      'Tối 6/12 anh nói hết khuyết điểm tưởng em chạy mất tiêu — ai ngờ em chốt “Nhưng em muốn anh là cơ hội”. Nhớ câu này cả đời luôn mò 💛',
   },
   {
     id: 'card-5',
     imageUrl: CARD_CAT_AIRPLANES,
     caption:
-      'Nhớ tối đó bà chã ghen với con mèo đòi “đi yêu con mèo đi” hong? 😂 Mai mốt anh thuê 7749 chiếc máy bay ra Khánh Hòa rước em liền!',
+      'Nhớ bữa bà chã ghen với con mèo đòi “đi yêu con mèo đi” khum? =))) Sau này có tiền anh thuê 7749 chiếc máy bay ra Khánh Hòa đón em liền!',
   },
   {
     id: 'card-6',
     imageUrl: CARD_ASTRO_BOT,
     caption:
-      '1h28 sáng 7/12 còn thức xem bản đồ sao cho nhau, xong 7h01 sáng em đổi tên anh thành “ông xã bot😛”. Em thích biệt danh đó lắm hả?',
+      '1h28 sáng 7/12 còn rủ nhau coi bản đồ sao, xong 7h01 sáng em đổi tên anh thành “ông xã bot😛”. Tàn ác với ngừi già như tui quó nha :3',
   },
   {
     id: 'card-7',
     imageUrl: CARD_SILENT_COMPANY,
     caption:
-      'Bà chã dữ dằn nhất hệ mặt trời: thấy anh chưa ăn là đòi đập công ty liền — còn anh đêm nào cũng gõ /im lặng chỉ sợ em tỉnh giấc 🤫',
+      'Anh chuẩn bị đi ăn rùi em đừng đập công ty nữa nha :3 Đêm nào cũng gõ /im lặng chúc ngủ ngon chỉ sợ làm công chúa nhỏ thức giấc thui 🤫',
   },
   {
     id: 'card-8',
     imageUrl: CARD_FINAL_PIECE,
     caption:
-      'Dù hay bị em trêu là “cục đá”, nhưng thật ra ông chã nhớ bà chã thommmmm nhiều lắm! Đủ 8/8 mảnh ghép rồi — bấm nút vàng bên dưới nha 💍✨',
+      'Ui trụi ui hết kêu anh là “cục đá” nha, nhớ bà chã thommmmm nhiều lắm ó! Mở hết 8 tấm rùi — bấm nút vàng bên dưới coi bí mật cuối nò 💍✨',
   },
 ]

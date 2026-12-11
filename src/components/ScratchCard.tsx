@@ -132,7 +132,7 @@ function drawLuxuryGoldFoil(ctx: CanvasRenderingContext2D, size: number): void {
 
   ctx.font = '400 15px "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, sans-serif'
   ctx.fillStyle = 'rgba(72, 44, 10, 0.72)'
-  ctx.fillText('✨ Một mảnh ghép nhỏ ✨', cx, size * 0.725)
+  ctx.fillText('✨ Bí mật sau này bật mí ✨', cx, size * 0.725)
 
   ctx.restore()
 }

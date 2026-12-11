@@ -11,7 +11,7 @@ interface CardReplyFormProps {
   onUiTap?: () => void
 }
 
-const QUICK_MOODS = ['🥺 Tan chảy', '🥰 Thương anh', '😂 Mắc cười', '💛 Nhớ anh']
+const QUICK_MOODS = ['🥺 Dễ thưn quó', '🥰 Thưn ông chã', '😂 Cười xỉu', '💛 Nhớ anh ó']
 
 export function CardReplyForm({
   cardId,
@@ -92,7 +92,7 @@ export function CardReplyForm({
       ) : (
         <div>
           <p className="mb-1.5 text-center text-[11px] font-medium tracking-wide text-[#f5d07a]/85">
-            💌 Em nghĩ gì về tấm ảnh này nè?
+            💌 Cào ra tấm này bà chã nghĩ gì hẻ?
           </p>
 
           {/* Compact 1-row quick reaction chips */}
@@ -132,7 +132,7 @@ export function CardReplyForm({
                   void handleSubmit()
                 }
               }}
-              placeholder="Nhắn cho ông chã biết cảm nghĩ của em về tấm này nha..."
+              placeholder="Nhắn cho ông xã bot biết cảm nghĩ của cục cưng nha :3"
               className="w-full resize-none rounded-xl border border-[#f5d07a]/26 bg-[#141222]/90 px-3 py-2 text-[12.5px] leading-relaxed text-[#fff5dc] placeholder-[#f5e7c6]/40 focus:border-[#f5d07a]/75 focus:outline-none"
             />
             <div className="flex items-center gap-2">
