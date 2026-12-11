@@ -270,17 +270,47 @@ export function App() {
     }
   }, [shouldMountTree])
 
-  // Wheel / trackpad pinch support on desktop (non-passive so browser zoom is prevented)
+  // Wheel / trackpad pinch & Safari mobile pinch guard (non-passive so browser zoom never hijacks 2-finger zoom!)
   useEffect(() => {
     if (!shouldMountTree) return
     const el = mountRef.current
     if (!el) return
+
     const onWheel = (e: WheelEvent) => {
       e.preventDefault()
-      sceneRef.current?.applyWheelZoom(e.deltaY)
+      const scaledDelta = e.ctrlKey ? e.deltaY * 4 : e.deltaY
+      sceneRef.current?.applyWheelZoom(scaledDelta)
     }
+
+    const onTouchMove = (e: TouchEvent) => {
+      if (e.touches.length >= 2) {
+        e.preventDefault()
+      }
+    }
+
+    const onGesture = (e: Event) => {
+      e.preventDefault()
+    }
+
+    const onWindowBlur = () => {
+      activePointersRef.current.clear()
+      singleDragRef.current = null
+      pinchRef.current = null
+    }
+
     el.addEventListener('wheel', onWheel, { passive: false })
-    return () => el.removeEventListener('wheel', onWheel)
+    el.addEventListener('touchmove', onTouchMove, { passive: false })
+    el.addEventListener('gesturestart', onGesture, { passive: false })
+    el.addEventListener('gesturechange', onGesture, { passive: false })
+    window.addEventListener('blur', onWindowBlur)
+
+    return () => {
+      el.removeEventListener('wheel', onWheel)
+      el.removeEventListener('touchmove', onTouchMove)
+      el.removeEventListener('gesturestart', onGesture)
+      el.removeEventListener('gesturechange', onGesture)
+      window.removeEventListener('blur', onWindowBlur)
+    }
   }, [shouldMountTree])
 
   // Keyboard Escape support on desktop
@@ -421,22 +451,23 @@ export function App() {
     if (!scene) return
 
     if (pointers.size === 2) {
-      // Transition cleanly into continuous 2-finger pinch/spread live morph!
+      // Transition cleanly into continuous 2-finger pinch-to-zoom (phóng to / thu nhỏ)!
       singleDragRef.current = null
       const pts = Array.from(pointers.values())
       const dist = Math.max(Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y), 20)
-      const currentMorph = scene.getMorphProgress()
+      const currentLevel = scene.getPinchLevel()
       pinchRef.current = {
         startDist: dist,
-        startMorph: currentMorph,
+        startMorph: currentLevel,
         startedInGalaxy: scene.getState() === 'GALAXY',
-        lastRawProgress: currentMorph,
+        lastRawProgress: currentLevel,
       }
       scene.beginPinchMorph()
       return
     }
 
     if (pointers.size === 1) {
+      pinchRef.current = null
       singleDragRef.current = {
         pointerId: e.pointerId,
         startX: e.clientX,
@@ -457,13 +488,13 @@ export function App() {
     const scene = sceneRef.current
     if (!scene) return
 
-    // Live 2-finger pinch/spread drives continuous vortex morph right under your fingers!
+    // Live 2-finger pinch-to-zoom drives continuous TREE <-> GALAXY expansion & closer zoom!
     if (pointers.size >= 2 && pinchRef.current) {
       const pts = Array.from(pointers.values())
       const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y)
       const deltaDist = dist - pinchRef.current.startDist
-      // ~145px finger spread maps to full TREE -> GALAXY morph (effortless on mobile!)
-      const rawProgress = pinchRef.current.startMorph + deltaDist / 145
+      // ~115px pinch spread maps smoothly across full TREE -> GALAXY expansion on mobile screens
+      const rawProgress = pinchRef.current.startMorph + deltaDist / 115
       pinchRef.current.lastRawProgress = rawProgress
       scene.setPinchMorphProgress(rawProgress)
       return
@@ -494,7 +525,7 @@ export function App() {
     const scene = sceneRef.current
     if (!scene) return
 
-    // End 2-finger pinch morph cleanly
+    // End 2-finger pinch-to-zoom cleanly (preserving chosen zoom or snapping into TREE/GALAXY)
     if (pinchRef.current && pointers.size < 2) {
       const p = pinchRef.current
       pinchRef.current = null
@@ -511,31 +542,9 @@ export function App() {
     const elapsed = Math.max(now - drag.startTime, 16)
     const totalDx = e.clientX - drag.startX
     const totalDy = e.clientY - drag.startY
-    const absDx = Math.abs(totalDx)
-    const absDy = Math.abs(totalDy)
     const state = scene.getState()
 
-    // 1. One-handed vertical swipe gestures (non-boring tactile zoom/collapse!)
-    const verticalSwipeDominant = absDy > absDx * 1.35
-    if (state === 'TREE' && verticalSwipeDominant && totalDy < -54 && elapsed < 750) {
-      // Swipe UP on the Christmas tree -> bursts into swirling 3D Milky Way galaxy!
-      scene.setState('GALAXY')
-      return
-    }
-
-    if (
-      state === 'GALAXY' &&
-      absDy > absDx * 1.65 &&
-      totalDy > 95 &&
-      totalDy / elapsed > 0.32
-    ) {
-      // Deliberate fast swipe DOWN in GALAXY -> collapses galaxy smoothly back into TREE!
-      scene.setState('TREE')
-      return
-    }
-
-    // 2. Tap interaction (select ANY floating card at any zoom level once galaxy starts opening!)
-    // Generous mobile thumb tap tolerance + check both release & touch-down coords for orbiting cards
+    // Tap interaction: select ANY floating card at any zoom level once galaxy opens!
     const netDist = Math.hypot(totalDx, totalDy)
     const isTap = netDist < 22 && drag.moved < 34 && elapsed < 700
     if (!isTap) return
@@ -804,11 +813,11 @@ export function App() {
     sceneState === 'TREE'
       ? handActive
         ? 'Xòe bàn tay để bung cây thông'
-        : 'Tách 2 ngón hoặc vuốt lên để mở thiên hà'
+        : 'Dùng 2 ngón tay phóng to để mở thiên hà ✨'
       : sceneState === 'GALAXY'
         ? handActive
           ? 'Chụm 2 ngón để mở thẻ • Nắm tay để thu lại'
-          : 'Vuốt xoay • Chụm ngón để thu • Chạm thẻ để cào'
+          : 'Vuốt xoay • Dùng 2 ngón phóng to / thu nhỏ • Chạm thẻ'
         : isFocusedRevealed
           ? 'Vuốt xuống hoặc chạm ra ngoài để đóng'
           : 'Cào lớp nhũ vàng để mở • Chạm ra ngoài để đóng'
@@ -845,7 +854,7 @@ export function App() {
           onPointerMove={handleCanvasPointerMove}
           onPointerUp={handleCanvasPointerUp}
           onPointerCancel={handleCanvasPointerCancel}
-          className="absolute inset-0 h-full w-full cursor-grab active:cursor-grabbing"
+          className="absolute inset-0 h-full w-full touch-none cursor-grab active:cursor-grabbing"
         />
       )}
 

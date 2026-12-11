@@ -91,6 +91,8 @@ interface CardRuntime {
 const TREE_HEIGHT = 10.2
 const TREE_Y_MIN = -5.0
 const TREE_BASE_RADIUS = 4.35
+const MAX_GALAXY_ZOOM_BOOST = 4.6
+const PINCH_ZOOM_EXTRA_RANGE = 0.65
 
 // Keep galaxy disc centered on local XZ so worldGroup.rotation.y spins the Milky Way around its own core!
 // The cinematic ~50° elliptical tilt toward the camera is driven smoothly by worldGroup.rotation.x as morph -> 1.
@@ -1882,6 +1884,19 @@ export class ChristmasScene {
     return this.morph
   }
 
+  /**
+   * Unified continuous pinch-zoom level:
+   * - [0..1]: TREE (0) -> GALAXY (1)
+   * - (1..1.65]: zooming closer inside GALAXY
+   */
+  public getPinchLevel(): number {
+    if (this.state === 'GALAXY' && this.morph > 0.92) {
+      const zoomNorm = MathUtils.clamp(this.targetZoomBoost / MAX_GALAXY_ZOOM_BOOST, 0, 1)
+      return 1.0 + zoomNorm * PINCH_ZOOM_EXTRA_RANGE
+    }
+    return this.morph
+  }
+
   public getFocusedCard(): PhotoCardData | null {
     if (!this.focusedCardId) return null
     return this.cardRuntimes.find((c) => c.data.id === this.focusedCardId)?.data ?? null
@@ -1927,22 +1942,29 @@ export class ChristmasScene {
   }
 
   /**
-   * Drives live analog morphing directly from 2-finger pinch/spread ratio:
+   * Drives live analog pinch-to-zoom directly from 2-finger spread/pinch:
+   * - < 0: subtle rubber-band zoom-out on TREE
    * - [0..1]: continuous vortex morph between TREE (0) and GALAXY (1)
-   * - (1..1.4]: gentle extra dive/zoom into the galaxy toward selecting a card
+   * - (1..1.65]: smooth closer zoom inside GALAXY (preserved on finger release!)
    */
   public setPinchMorphProgress(rawProgress: number): void {
     if (this.disposed) return
     this.isPinchMorphing = true
     this.targetMorph = MathUtils.clamp(rawProgress, 0, 1)
-    this.targetZoomBoost = MathUtils.clamp((rawProgress - 1.0) * 6.5, -1.5, 3.6)
+
+    if (rawProgress > 1.0) {
+      const extraNorm = MathUtils.clamp((rawProgress - 1.0) / PINCH_ZOOM_EXTRA_RANGE, 0, 1)
+      this.targetZoomBoost = extraNorm * MAX_GALAXY_ZOOM_BOOST
+    } else if (rawProgress < 0) {
+      this.targetZoomBoost = MathUtils.clamp(rawProgress * 3.0, -2.0, 0)
+    } else {
+      this.targetZoomBoost = 0
+    }
   }
 
-  public endPinchMorph(finalRawProgress: number, _startedInGalaxy: boolean): void {
+  public endPinchMorph(finalRawProgress: number, startedInGalaxy: boolean): void {
     if (this.disposed) return
     this.isPinchMorphing = false
-    // Keep subtle camera zoom comfortable in GALAXY without locking card taps
-    this.targetZoomBoost = finalRawProgress > 1.0 ? MathUtils.clamp((finalRawProgress - 1.0) * 3.5, 0, 2.2) : 0
 
     if (this.state === 'FOCUS') {
       if (finalRawProgress < 0.85) {
@@ -1951,36 +1973,56 @@ export class ChristmasScene {
       return
     }
 
-    // Never trap the user in half-morphed limbo: any clear spread opens GALAXY cleanly!
-    if (finalRawProgress >= 0.28) {
+    // Symmetric, natural pinch-to-zoom hysteresis:
+    // - From TREE: pinching OUT past 0.22 cleanly expands into GALAXY
+    // - From GALAXY: pinching IN past 0.72 cleanly shrinks back into TREE
+    const shouldOpenGalaxy = startedInGalaxy
+      ? finalRawProgress > 0.72
+      : finalRawProgress >= 0.22
+
+    if (shouldOpenGalaxy) {
+      const preservedZoom =
+        finalRawProgress > 1.0
+          ? MathUtils.clamp((finalRawProgress - 1.0) / PINCH_ZOOM_EXTRA_RANGE, 0, 1) *
+            MAX_GALAXY_ZOOM_BOOST
+          : 0
       this.setState('GALAXY')
+      this.targetZoomBoost = preservedZoom
     } else {
-      this.targetZoomBoost = 0
       this.setState('TREE')
+      this.targetZoomBoost = 0
     }
   }
 
   public applyWheelZoom(deltaY: number): void {
     if (this.disposed) return
     if (this.state === 'FOCUS') {
-      if (deltaY > 24) this.releaseFocus()
+      if (deltaY > 22) this.releaseFocus()
       return
     }
 
-    // Smoothly transition between TREE and GALAXY without ever leaving the scene stuck mid-morph!
+    // Smoothly zoom between TREE and GALAXY without ever leaving the scene stuck mid-morph
     if (this.state === 'TREE') {
-      if (deltaY < -8) {
+      if (deltaY < -6) {
         this.setState('GALAXY')
       }
       return
     }
 
-    // In GALAXY: scroll UP gently zooms camera closer; scroll DOWN zooms out then collapses to TREE
+    // In GALAXY: zoom in gently brings camera closer; zoom out pulls back then shrinks to TREE
     if (deltaY < 0) {
-      this.targetZoomBoost = MathUtils.clamp(this.targetZoomBoost - deltaY * 0.012, 0, 3.2)
+      this.targetZoomBoost = MathUtils.clamp(
+        this.targetZoomBoost - deltaY * 0.015,
+        0,
+        MAX_GALAXY_ZOOM_BOOST,
+      )
     } else if (this.targetZoomBoost > 0.2) {
-      this.targetZoomBoost = MathUtils.clamp(this.targetZoomBoost - deltaY * 0.015, 0, 3.2)
-    } else if (deltaY > 28) {
+      this.targetZoomBoost = MathUtils.clamp(
+        this.targetZoomBoost - deltaY * 0.018,
+        0,
+        MAX_GALAXY_ZOOM_BOOST,
+      )
+    } else if (deltaY > 18) {
       this.targetZoomBoost = 0
       this.setState('TREE')
     }
@@ -2232,9 +2274,9 @@ export class ChristmasScene {
   }
 
   private updateSceneMotion(delta: number): void {
-    // Pull gently closer into the swirling spiral galaxy disc as morph -> 1
+    // Pull gently closer into the swirling spiral galaxy disc as morph -> 1, plus live 2-finger zoom!
     const baseStateZ = MathUtils.lerp(this.baseCameraZ, this.baseCameraZ * 0.86, this.morph)
-    const targetCamZ = Math.max(9.5, baseStateZ - this.zoomBoost)
+    const targetCamZ = Math.max(8.5, baseStateZ - this.zoomBoost)
 
     this.currentCameraZ = MathUtils.lerp(
       this.currentCameraZ,
