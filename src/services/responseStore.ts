@@ -14,6 +14,7 @@ export interface CardReplyRecord {
 
 export interface QuizSubmission {
   id: string
+  project?: string
   createdAt: string
   localTime: string
   answers: QuizAnswerItem[]
@@ -27,6 +28,7 @@ export interface QuizSubmission {
   }
 }
 
+const PROJECT_NAME = 'Như Ngọc'
 const LOCAL_STORAGE_KEY = 'christmas_quiz_responses_v1'
 const CARD_REPLIES_STORAGE_KEY = 'christmas_card_replies_v1'
 
@@ -152,6 +154,7 @@ async function sendToWebhookIfConfigured(sub: QuizSubmission): Promise<boolean> 
 
       const res = await fetch(webhookUrl, {
         method: 'POST',
+        mode: isGoogleScript ? 'no-cors' : 'cors',
         headers: isGoogleScript
           ? { 'Content-Type': 'text/plain;charset=utf-8' }
           : { 'Content-Type': 'application/json', Accept: 'application/json' },
@@ -218,6 +221,7 @@ export async function submitQuizResponse(input: {
   const now = new Date()
   const submission: QuizSubmission = {
     id: createSubmissionId(),
+    project: PROJECT_NAME,
     createdAt: now.toISOString(),
     localTime: formatVietnamTime(now),
     answers: input.answers,
