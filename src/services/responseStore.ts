@@ -242,19 +242,16 @@ export async function submitQuizResponse(input: {
   const existing = readLocalSubmissions()
   writeLocalSubmissions([submission, ...existing])
 
-  // Dispatch in parallel to local JSON API (/api/responses) and any configured .env webhook
-  const [serverSaved, webhookSent] = await Promise.all([
-    saveToLocalApi(submission),
-    sendToWebhookIfConfigured(submission),
-  ])
-
-  submission.delivery = { serverSaved, webhookSent }
-
-  // Update cached delivery badges
-  const updated = readLocalSubmissions().map((item) =>
-    item.id === submission.id ? submission : item,
+  // Dispatch in background (keepalive: true) so UI responds in 0ms instead of waiting 2-3s for Google Apps Script cold start!
+  void Promise.all([saveToLocalApi(submission), sendToWebhookIfConfigured(submission)]).then(
+    ([serverSaved, webhookSent]) => {
+      submission.delivery = { serverSaved, webhookSent }
+      const updated = readLocalSubmissions().map((item) =>
+        item.id === submission.id ? submission : item,
+      )
+      writeLocalSubmissions(updated)
+    },
   )
-  writeLocalSubmissions(updated)
 
   return submission
 }
